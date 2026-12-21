@@ -1,0 +1,26 @@
+# Quantum Hamming Weight Query Depth
+
+> One simultaneous layer of bit-oracle calls has an additive square-root overhead for recovering the unknown integer Hamming weight at fixed bounded error, unlike the unrestricted cube-root upper bound.
+
+## Start here
+- [Overview](README.md): principal results, construction, scope.
+- [Model](science/model.md): ordinary bit/phase-bit oracle equivalence, one-layer schedule, all-trial success.
+- [Related work](references/RELATED_WORK.md): Deng et al.'s sequential result, van Dam's interrogation, prior nonadaptive results.
+
+## Theorem route
+- [Converse](science/converse.md): arbitrary probe, permutation twirl, parity masks, unnormalized weight ensemble, Schur spin blocks, arcsine limit, typical spin bound.
+- [Critical window](science/critical-window.md): fixed-success excess and explicit lower coefficients.
+- [Finite optimization](science/finite-optimization.md): exact compact SDP for average and worst-input success.
+- [One-layer upper](science/parallel-upper.md): charged port listing, coherent mask-ball preparation, readout and resources.
+- [Count-specific readout](science/count-readout-advantage.md): strict count advantage over optimal whole-string recovery.
+
+## Study route
+- [Learning map](learning/README.md)
+- [Watrous bridge](learning/WATROUS_BRIDGE.md)
+- [30 milestones](learning/MILESTONES.md)
+
+## Reproduction
+- [Verification](verification/README.md)
+- [References](references/references.bib)
+
+The average is over uniform strings, not uniform weight labels. The one-layer converse implies a worst-input lower bound. The exact integer output may be wrong with fixed probability; this is not zero-error. All query ports, including idle responses, are counted. The sequential lower comparison is sharp only at sufficiently small fixed error, while the sequential upper holds at every fixed error below one half. No runtime separation or exact critical-window coefficient is claimed.

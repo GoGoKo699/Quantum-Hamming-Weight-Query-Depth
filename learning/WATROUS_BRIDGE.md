@@ -1,0 +1,126 @@
+# From Watrous to parallel Hamming-weight queries
+
+Imagine access to a row of unknown bits, through an oracle that flips a response bit at a chosen address. One can prepare several address registers jointly, use all their oracle ports once and make one joint readout. The aim is the integer number of ones, not the entire row. The project asks whether this smaller output can retain the additive saving available to sequential quantum counting.
+
+**Educational anchor.** John Watrous, *The Theory of Quantum Information*, Cambridge University Press, 2018. The section numbers refer to the author's [January 2018 prepublication manuscript](https://cs.uwaterloo.ca/~watrous/TQI/TQI.frontmatter.pdf). The [author's book page](https://cs.uwaterloo.ca/~watrous/TQI/) confirms the April 2018 publication and supplies individual chapters for personal use. The manuscript is linked, not reproduced.
+
+Watrous develops operator algebra, state ensembles, measurements, state discrimination and permutation symmetry. These are the load-bearing information-theoretic tools of the proof. The book does not itself teach query complexity or establish the project's angular-momentum estimates. We supply the bit-oracle and Fourier connections here, develop the qubit-spin reduction and arcsine estimates in the [converse](../science/converse.md), and credit the inherited interrogation algorithm and sequential counting result to their original papers. The [30-milestone map](MILESTONES.md) identifies the project-specific understanding targets.
+
+## Targeted reading from one anchor
+
+Read the indicated parts as mathematical tools, not as a prerequisite assignment to finish the textbook.
+
+| Project use | Anchor section and manuscript pages | What to carry into the proof |
+|---|---|---|
+| Vectors, basis states, tensor products and operators (M02–M06, M10–M11) | [Sections 1.1.1–1.1.2, pp. 1–24](https://cs.uwaterloo.ca/~watrous/TQI/TQI.1.pdf) | A query preparation is a vector or density operator on compound registers; joint operators act linearly; orthogonal projectors isolate spectral branches. |
+| Spectral decomposition and positivity (M07, M10, M16, M18–M19) | [Section 1.1.3, pp. 24–34](https://cs.uwaterloo.ca/~watrous/TQI/TQI.1.pdf) | Spectral projectors and the trace bound on a positive operator's largest eigenvalue. |
+| Convexity and probability (M01, M07, M12, M14, M21–M27) | [Sections 1.2.1–1.2.2, pp. 35–53](https://cs.uwaterloo.ca/~watrous/TQI/TQI.1.pdf) | Averaging a strategy, expectations, probability distributions and the distinction between an average score and a guarantee on every input. The binomial asymptotics and arcsine limit are supplied in the project. |
+| Registers, ensembles, purification and known processing (M03, M07, M13) | [Sections 2.1.1–2.1.3 and 2.2.1–2.2.2, pp. 58–91](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf) | A mixed probe may be purified with an additional ancilla; known final channels can be absorbed into the readout. |
+| POVMs and discrimination (M08, M15–M19, M29) | [Sections 2.3.1–2.3.2, pp. 100–113](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf) and [Section 3.1.2, pp. 132–138](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) | The effects form one positive operator-valued measure; the project uses unnormalized states that already include each output label's prior. |
+| Exact finite optimization (M29) | [Section 1.2.3, pp. 53–56](https://cs.uwaterloo.ca/~watrous/TQI/TQI.1.pdf) | Linear objectives over positive matrices with linear constraints. The project derives a joint probe-and-decoder program for each finite query budget. |
+| Permutations and invariant operators (M09, M11, M14–M16) | [Sections 7.1.1–7.1.2, pp. 391–407](https://cs.uwaterloo.ca/~watrous/TQI/TQI.7.pdf) | Permutations act on tensor coordinates, and invariant operators commute with that action. The particular spin decomposition and multiplicity formulas are derived for the project's qubit mask space. |
+
+## Notation translation
+
+Watrous writes vectors and adjoints as columns and conjugate transposes; the project uses Dirac notation wherever phases are helpful.
+
+| Anchor notation | Project notation | Role |
+|---|---|---|
+| A compound register with space $`\mathcal X\otimes\mathcal Y`$ | $`q`$ address–response pairs and a reference | The physical oracle inputs and any ancillary storage before their simultaneous calls. |
+| $`u, u^*, uu^*`$ | $`\lvert\psi\rangle,\langle\psi\rvert,\lvert\psi\rangle\langle\psi\rvert`$ | Pure state, its adjoint, and its density operator. |
+| Ensemble $`\eta(a)`$ | $`\tau_k`$ | The positive semidefinite state of the post-query system weighted by the probability of integer answer $`k`$. |
+| Measurement effects $`\mu(a)`$ | $`E_k`$ or $`E_m`$ | The operator that assigns a count label; $`m=n/2-k`$ labels the same outcome in spin notation. |
+| Permutation operator $`W_\pi`$ | Permutation of the $`n`$ mask coordinates | Relabeling addresses preserves the answer and the uniform input distribution. |
+| Identity $`1_\mathcal X`$ | $`I`$ on the indicated space | Measurement normalization and inactive action. |
+
+## Worked example: one query to two bits
+
+Let the input be $`x=(x_1,x_2)`$. For each address $`i`$, the standard bit oracle maps
+
+```math
+O_x\lvert i,b\rangle=\lvert i,b\oplus x_i\rangle.
+```
+
+Prepare the response in the eigenbasis of the bit flip. Conjugating the response register with Hadamards gives a representation $`\lvert i,a\rangle\mapsto(-1)^{a x_i}\lvert i,a\rangle`$. If $`a=0`$, that port is inactive; it still counts as a query.
+
+Use a separate two-bit *incidence* register $`\lvert s\rangle`$ whose basis label is a subset of addresses. Prepare
+
+```math
+\lvert\xi\rangle=
+\frac{\lvert 00\rangle+\lvert 10\rangle+\lvert 01\rangle}{\sqrt 3}.
+```
+
+Coherently associate the empty subset with a valid inactive port, $`10`$ with active address 1, and $`01`$ with active address 2. Invoke the sole oracle port once and uncompute the address and response. The incidence register is now
+
+```math
+\lvert\psi_x\rangle=
+\frac{\lvert 00\rangle+(-1)^{x_1}\lvert10\rangle+
+(-1)^{x_2}\lvert01\rangle}{\sqrt 3}.
+```
+
+No input bit was measured and no second oracle call was used. Apply two Hadamards to the incidence register and measure the resulting two-bit output $`y`$. Its amplitude is
+
+```math
+\langle y\rvert H^{\otimes2}\lvert\psi_x\rangle
+=\frac{1+(-1)^{x_1+y_1}+(-1)^{x_2+y_2}}{2\sqrt3}.
+```
+
+The reported count is $`k=|y|`$. At $`y=x`$ the probability is $`3/4`$, and at each other $`y`$ it is $`1/12`$. When the unknown input has weight one, the other weight-one string also reports the correct count. The count success is then $`5/6`$. For weights zero and two, it remains $`3/4`$, so uniform-input average count success is $`19/24`$. These are the probabilities of this particular readout, not assertions of optimality.
+
+The upper-bound strategy is the same construction on the mask ball of all subsets of size at most $`q`$. In the project the inverse task is to bound *every* permitted probe and joint count readout, not just this strategy.
+
+## From a phase pattern to a count ensemble
+
+For an arbitrary one-layer $`q`$-port preparation, each common oracle-eigenbasis branch carries a parity sign belonging to a subset $`S`$ of odd-multiplicity active addresses. Distinct subsets define orthogonal branches. Their squared prepared norms give probabilities $`p_S`$, and a fixed isometry identifies each occupied branch with one mask vector. This is why the abstract mask-space reduction neither assumes product probes nor discards an advantage from an ancilla.
+
+Write $`D=\mathrm{diag}(\sqrt{p_S})`$ on the mask register and let $`\Pi_k`$ project onto computational strings of weight $`k`$. The uniform input ensemble for count $`k`$ is
+
+```math
+\tau_k=D H^{\otimes n}\Pi_k H^{\otimes n} D,
+\qquad \sum_k\mathrm{Tr}(\tau_k)=1.
+```
+
+The normalization is important: the prior probability of each count is already inside $`\tau_k`$. An arbitrary measurement of the type discussed in Watrous Section 3.1.2 has count success
+
+```math
+P_{\mathrm{av}}=\sum_k\mathrm{Tr}(E_k\tau_k),
+\qquad E_k\geq0,\quad\sum_k E_k=I.
+```
+
+For the uniform prior, symmetrizing the original procedure over address permutations does not change this score. A coherent record of that choice preserves the preparation's mask norm reduction. Hence one may take $`p_S=p_{|S|}`$, constant *per mask* on a fixed shell, not necessarily uniform across different shell weights.
+
+## Why spin enters a query problem
+
+On the incidence register, let $`J_z=\sum_i Z_i/2`$ and $`J_x=\sum_i X_i/2`$. A computational mask of weight $`t`$ has magnetic coordinate $`z=n/2-t`$. Applying all Hadamards exchanges the two operators: the weight label $`k`$ of the input becomes a projector onto the $`J_x`$ coordinate $`m=n/2-k`$. Now the search for a count decoder is an ensemble-discrimination problem involving two spin bases.
+
+The two-bit mask register already shows the difference between a weight shell and a total-spin sector. The three triplet vectors occur in spin $`j=1`$:
+
+```math
+\lvert00\rangle,\quad
+\frac{\lvert01\rangle+\lvert10\rangle}{\sqrt2},\quad
+\lvert11\rangle.
+```
+
+The singlet $`(\lvert01\rangle-\lvert10\rangle)/\sqrt2`$ has spin $`j=0`$. Both the middle triplet and singlet belong to the computational weight-one shell. Restricting a permutation-invariant **operator** does not mean using only permutation-invariant **vectors**. Each allowed shell can occupy many spin sectors. The project proof uses their full multiplicities.
+
+In spin $`j`$ the state labeled by $`m`$ in the $`x`$ basis contributes the vector $`D_j\lvert j,m_x\rangle`$. If $`q=n/2+g`$, masks allowed by the query budget satisfy $`z\geq-g`$. The available magnetic subspace is described by the projector $`P_j=\mathbf1_{J_z\geq-g}`$. The spin-dependent quantity
+
+```math
+\lambda_m=\lVert P_j\lvert j,m_x\rangle\rVert^2
+```
+
+is the fraction of that basis state lying in the allowed subspace. It is not itself the optimal count success. It bounds a contribution to an arbitrary positive measurement effect.
+
+Spin rotation gives equal probabilities for $`z`$ and $`-z`$. The allowed fraction is therefore one half plus one half of the probability in the central band $`|z|\leq g`$. In large spins this band has little mass away from the extreme $`x`$-basis labels if $`g/j\to0`$. The project controls those extreme labels separately instead of incorrectly applying the same bound to all labels. The full proof combines the two estimates, then uses a binomial multiplicity calculation to exclude a strategy that concentrates its probability on unusually small spins.
+
+## The depth separation and what the anchor does not provide
+
+The new theorem proves a one-batch success ceiling approaching one half when the overhead beyond half the input size is sub-square-root. The matching order of the required positive overhead follows by using [van Dam's oracle interrogation](https://arxiv.org/abs/quant-ph/9805006), which guesses the **entire** input and therefore also its weight. His construction supplies the probability of recovering the entire string given by the fraction of masks in the query ball. This is a lower bound on the achievable count success, whereas a lower bound on the number of queries for full-string recovery would not automatically apply to the count task. In fact, the [count-readout analysis](../science/count-readout-advantage.md) demonstrates a strict advantage over optimal full-string recovery under the uniform prior in the positive square-root window.
+
+The comparison is with the sequential exact-valued, bounded-error counting result of [Deng et al., arXiv:2611.09809](https://arxiv.org/abs/2611.09809), not a comparison with zero-error counting or a different marking oracle. The sequential algorithm achieves an additive cube-root overhead at any fixed positive error. The new lower bound applies to arbitrary entangled preparation and readout with exactly one oracle layer and implies a square-root additive overhead for any fixed success threshold strictly above one half. No claim about the optimal intermediate number of rounds, native circuit runtime, or the exact coefficient in the one-layer critical window follows from the order separation.
+
+For finite instances, [the joint semidefinite programs](../science/finite-optimization.md) apply the positive-operator framework of Watrous Sections 1.2.3 and 3.1.2: absorbing the diagonal amplitude matrix into each effect makes the objective and the completeness equations linear in positive variables. The reconstruction on the support of the amplitude matrix supplies the physical decoder; it proves exactness instead of merely offering a relaxed bound. The separate upper certificate can be evaluated without joint measurement optimization.
+
+The [converse](../science/converse.md) and the [critical-window bounds](../science/critical-window.md) contain the research-level reasoning, including uniform spin moments and treatment of lattice/parity effects. The [parallel upper bound](../science/parallel-upper.md) describes the matching-order strategy. See the final milestones for the full resource comparison and the difference between a mathematical proof and finite numerical diagnostics.
+
+
