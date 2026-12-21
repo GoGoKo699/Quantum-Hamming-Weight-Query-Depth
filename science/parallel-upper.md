@@ -79,8 +79,8 @@ Initialize the incidence qubits to zero and a counter $`c`$ to zero. At step $`i
 
 ```math
 |0\rangle\longmapsto
-\sqrt{\frac{F(r-1,k)}{F(r,k)}}|0\rangle
-+\sqrt{\frac{F(r-1,k-1)}{F(r,k)}}|1\rangle.
+\frac{\sqrt{F(r-1,k)}}{\sqrt{F(r,k)}}|0\rangle
++\frac{\sqrt{F(r-1,k-1)}}{\sqrt{F(r,k)}}|1\rangle.
 ```
 
 This is needed only on the reachable counter values with $`F(r,k)\gt0`$; extend it arbitrarily to a unitary on unreachable values. Increment the counter controlled by the new bit. This computes the number of chosen ones so far without measuring it. For a complete valid incidence string, the product of the squared transition amplitudes telescopes to $`F(0,k_{\mathrm{final}})/F(n,q)=1/B_{n,q}`$. Invalid strings have zero amplitude. Reverse just the counter increments, using the chosen bits as controls, to clear the counter and leave the desired uniform superposition.
