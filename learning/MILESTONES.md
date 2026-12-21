@@ -347,15 +347,15 @@ The single anchor is John Watrous's *The Theory of Quantum Information* (2018). 
 
 ### M28 Why count-specific readout can do better
 
-**Central question.** Can a smaller requested output improve uniform-input success at fixed query count?
+**Central question.** Can a smaller requested output improve average and worst-input success at fixed query count?
 
-**Understanding target.** Track the displacement between the true input and the measured Walsh string. Conditional on an even number of differing positions, some displacements preserve the true count. Relate the resulting finite success formula to the critical-window count advantage.
+**Understanding target.** Track the displacement between the true input and the measured Walsh string. Conditional on an even number of differing positions, some displacements preserve the true count. Relate the resulting finite success formula to the critical-window count advantage. Understand why extreme inputs need separate treatment, and how logarithmically many sampling calls and a biased-mask probe in the same layer improve their readout.
 
 **Prerequisites.** [M01](#m01-the-unknown-count), [M06](#m06-the-walsh-basis), [M08](#m08-collective-povms-and-discrimination), [M26](#m26-the-square-root-critical-window), [M27](#m27-the-parallel-upper-bound-algorithm).
 
-**Conceptual connection.** Whole-string success is an inherited lower benchmark, not an upper bound on the count task. The count advantage under the uniform prior need not hold for the worst input; both tasks can nevertheless share the same square-root threshold.
+**Conceptual connection.** Whole-string success is an inherited lower benchmark, not an upper bound on the count task. The uniform-mask decoder alone gives no gain on the all-zero or all-one input. Mixing it with a near-extreme strategy strictly improves even worst-input success at every fixed positive square-root excess coefficient. Both tasks still have the same square-root threshold.
 
-**Canonical sources.** [Count-readout advantage](../science/count-readout-advantage.md); [Two-address example](WATROUS_BRIDGE.md#worked-example-one-query-to-two-bits).
+**Canonical sources.** [Count-readout advantage](../science/count-readout-advantage.md); [Worst-input mixture](../science/count-readout-advantage.md#mixture-and-consequence); [Two-address example](WATROUS_BRIDGE.md#worked-example-one-query-to-two-bits).
 
 ### M29 Finite optimization and proof checks
 
@@ -373,7 +373,7 @@ The single anchor is John Watrous's *The Theory of Quantum Information* (2018). 
 
 **Central question.** What precisely is learned about counting with and without sequential queries?
 
-**Understanding target.** Combine the exact-valued bounded-error model, all-measurement one-batch converse and matching-order construction. Compare the proven square-root excess with the published cube-root excess attainable sequentially and distinguish the error regimes for the published matching sequential converse.
+**Understanding target.** Combine the exact-valued bounded-error model, all-measurement one-batch converse and matching-order construction. Distinguish strict count-specific coefficient improvements from the unresolved optimal coefficients. Compare the proven square-root excess with the published cube-root excess attainable sequentially and distinguish the error regimes for the published matching sequential converse.
 
 **Prerequisites.** [M12](#m12-the-complete-one-layer-problem), [M25](#m25-the-sub-square-root-ceiling), [M26](#m26-the-square-root-critical-window), [M27](#m27-the-parallel-upper-bound-algorithm), [M28](#m28-why-count-specific-readout-can-do-better), [M29](#m29-finite-optimization-and-proof-checks).
 

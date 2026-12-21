@@ -38,7 +38,7 @@ This explicit adaptation of [van Dam's interrogation procedure](https://arxiv.or
 
 The [circuit resource account](science/parallel-upper.md) prepares the known mask distribution without a loading oracle. It uses $`O(n+q\log n)`$ qubits and $`O(n(q+1)\log n+n\log^2 n)`$ known gates with ideal rotations.
 
-In the square-root query window, a [count-specific mixed protocol](science/count-readout-advantage.md) strictly surpasses optimal whole-string recovery even in worst-input success. It combines ordinary interrogation with a biased-mask strategy and logarithmically many classical sampling calls in the same layer. The improvement does not remove the necessary square-root excess.
+At every fixed positive square-root excess coefficient, a [count-specific mixed protocol](science/count-readout-advantage.md) strictly surpasses optimal whole-string recovery even in worst-input success. It combines ordinary interrogation with a biased-mask strategy and logarithmically many classical sampling calls in the same layer. The improvement does not remove the necessary square-root excess.
 
 ## Read the science
 
