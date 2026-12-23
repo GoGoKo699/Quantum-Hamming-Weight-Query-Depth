@@ -11,7 +11,9 @@ Both models use the ordinary bit oracle on an unknown $`n`$-bit string and retur
 
 The separation is in the excess above half the input length.
 
-## Main result
+**What survives two lost queries?** At $`\lfloor3n/5\rfloor`$ simultaneous calls the intact layer recovers the whole string with probability tending to one. If any two complete ports disappear before decoding and only their positions are disclosed, the best worst-case success tends to **0.771137464 for the weight** and **0.761566885 for the string**. The [two-loss proof](science/two-port-loss.md) uses the [protected checksums from Quantum Parallel Marked Set](https://github.com/GoGoKo699/Quantum-Parallel-Marked-Set/blob/4c802233ef82b979041dd122117d089b85c24605/science/two-flagged-erasures.md) to recover the missing address and response labels. The [finite optimization](https://github.com/GoGoKo699/Quantum-Parallel-Marked-Set/blob/main/science/weight-after-loss.md) shows that two field elements suffice at every budget with at least two ports.
+
+## Main result for an intact layer
 
 Write $`P_{\mathrm{av}}(n,q)`$ and $`P_{\mathrm{wc}}(n,q)`$ for optimal fair-string average and worst-input all-trial success. If $`q=\lceil n/2\rceil+t_n`$ where $`t_n\ge0`$ and $`t_n=o(\sqrt n)`$, then
 
@@ -48,6 +50,7 @@ At every fixed positive square-root excess coefficient, a [count-specific mixed 
 - [One-layer construction](science/parallel-upper.md): explicit achievability and charged circuit.
 - [Count-specific readout](science/count-readout-advantage.md): advantages over whole-string interrogation.
 - [Finite optimization](science/finite-optimization.md): exact spin-block semidefinite formulations.
+- [Two lost query ports](science/two-port-loss.md) proves the sharp limits for count and whole-string recovery, including a measurement that uses the observed input bias.
 - [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib).
 
 ## Learn the project

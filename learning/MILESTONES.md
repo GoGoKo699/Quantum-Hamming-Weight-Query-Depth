@@ -2,7 +2,7 @@
 
 This map organizes the scientific story of Hamming-weight query depth into exactly **30 milestones**. It is defined by the project's evidence and proof structure and is common to every reader, including an LLM. It does not depend on a particular learner's prior knowledge.
 
-The allocation is **12 background/preliminaries milestones** and **18 narrative/innovation milestones**. The background must connect bit-oracle access, Fourier phase interference, quantum-state discrimination and spin symmetry into a complete operational problem. The narrative has more room because the mask and sector reductions, uniform transverse-spin asymptotics, measurement converse, quantitative window and count readout must build a connected argument before they can explain the final query-depth separation.
+The allocation is **12 background/preliminaries milestones** and **18 narrative/innovation milestones**. The background must connect bit-oracle access, Fourier phase interference, quantum-state discrimination and spin symmetry into a complete operational problem. The narrative has more room because the mask and sector reductions, uniform transverse-spin asymptotics, measurement converse, quantitative window and count readout explain the query-depth separation. The final milestones reuse the masks and discrimination tools to ask what survives two erased ports at a fixed budget.
 
 The single anchor is John Watrous's *The Theory of Quantum Information* (2018). The [Watrous bridge](WATROUS_BRIDGE.md) identifies its exact manuscript version and section map and supplies the query-specific connections. Canonical project pages remain authoritative for exact statements, proofs and resource restrictions.
 
@@ -15,7 +15,7 @@ The single anchor is John Watrous's *The Theory of Quantum Information* (2018). 
 | Narrative/innovation | [M13](#m13-the-complete-mask-reduction)–[M17](#m17-sector-probabilities-and-conditional-ensembles) | The mask and spin reductions give an exact block discrimination model |
 | Narrative/innovation | [M18](#m18-bounding-a-single-measurement-contribution)–[M23](#m23-balancing-the-per-effect-and-prior-bounds) | Measurement bounds, reflection symmetry and uniform spin moments constrain conditional success |
 | Narrative/innovation | [M24](#m24-why-tiny-spin-sectors-cannot-dominate)–[M26](#m26-the-square-root-critical-window) | Multiplicity and critical-window estimates establish the converse |
-| Narrative/innovation | [M27](#m27-the-parallel-upper-bound-algorithm)–[M30](#m30-the-complete-depth-separation) | Matching-order interrogation, count-specific readout, verification and the final resource comparison |
+| Narrative/innovation | [M27](#m27-the-parallel-upper-bound-algorithm)–[M30](#m30-the-complete-depth-separation) | Interrogation, count readout, proof checks and separate guarantees for intact and damaged layers |
 
 ## Phase I: background/preliminaries
 
@@ -95,7 +95,7 @@ The single anchor is John Watrous's *The Theory of Quantum Information* (2018). 
 
 **Central question.** How can labels and quantum states be represented together?
 
-**Understanding target.** Represent a pure vector by its density operator; define an unnormalized positive ensemble element whose trace is its prior. Understand why the sum of the traces is one, and why purification does not remove any allowed preparation.
+**Understanding target.** Represent a pure vector by its density operator; define an unnormalized positive ensemble element whose trace is its prior. Understand why the sum of the traces is one, and why purification preserves the allowed preparations. Trace out a register in a chosen basis and identify the resulting sum of unnormalized branch states.
 
 **Prerequisites.** [M03](#m03-parallel-registers-and-sequential-rounds), [M06](#m06-the-walsh-basis).
 
@@ -155,13 +155,13 @@ The single anchor is John Watrous's *The Theory of Quantum Information* (2018). 
 
 **Central question.** Which guarantees and resources will the theorem compare?
 
-**Understanding target.** Combine the query contract, mask phases, allowed preparations, count labels and measurement score. Distinguish uniform-input average success from worst-input success and identify the fixed-success regime above one half.
+**Understanding target.** Combine the query contract, mask phases, allowed preparations, count labels and measurement score. Distinguish uniform-input average success from worst-input success and identify the fixed-success regime above one half. In the loss variant, specify when two complete ports are erased and what their position flags reveal.
 
 **Prerequisites.** [M01](#m01-the-unknown-count), [M03](#m03-parallel-registers-and-sequential-rounds), [M05](#m05-parity-signs-and-fourier-masks), [M08](#m08-collective-povms-and-discrimination), [M09](#m09-coordinate-permutations), [M10](#m10-two-collective-spin-bases), [M11](#m11-spin-sectors-and-multiplicities).
 
 **Conceptual connection.** A uniform-input converse also bounds worst-input performance. A matching worst-input construction is stronger than an average-only construction. Together they can prove a sharp additive query order without establishing a circuit-time bound.
 
-**Canonical sources.** [Two success conventions](../science/model.md#two-success-conventions); [Main consequence](../science/model.md#main-consequence).
+**Canonical sources.** [Two success conventions](../science/model.md#two-success-conventions); [Main consequence](../science/model.md#main-consequence) · [Two erased ports](../science/two-port-loss.md).
 
 ## Phase II: narrative/innovation
 
@@ -173,9 +173,9 @@ The single anchor is John Watrous's *The Theory of Quantum Information* (2018). 
 
 **Prerequisites.** [M03](#m03-parallel-registers-and-sequential-rounds), [M04](#m04-phase-kickback-and-idle-ports), [M05](#m05-parity-signs-and-fourier-masks), [M07](#m07-positive-operators-and-ensembles), [M12](#m12-the-complete-one-layer-problem).
 
-**Conceptual connection.** The reduction is an equivalence on the occupied span, even with arbitrary ancillas. Conversely, any mask of allowed size can be listed into the available ports and padded by idle ones.
+**Conceptual connection.** The reduction is an equivalence on the occupied span, even with arbitrary ancillas. Conversely, any allowed mask can be listed into the ports and padded by idle ones. After erasure, apply the reduction separately for each fixed pair of lost basis labels. Different ways to pad the same mask can change those branch probabilities.
 
-**Canonical sources.** [Fourier masks](../science/converse.md#1-fourier-masks); [Watrous §2.1.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf).
+**Canonical sources.** [Fourier masks](../science/converse.md#1-fourier-masks); [Watrous §2.1.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf) · [Masks after loss](../science/two-port-loss.md).
 
 ### M14 Symmetrizing the actual procedure
 
@@ -337,13 +337,13 @@ The single anchor is John Watrous's *The Theory of Quantum Information* (2018). 
 
 **Central question.** How can one simultaneous batch reach the matching additive order?
 
-**Understanding target.** Prepare uniform amplitudes over the allowed mask ball, reversibly list each subset into the ports, use the simultaneous oracle, unlist, and apply all Hadamards. Compute the probability of guessing the complete string using the fraction of included masks.
+**Understanding target.** Prepare uniform amplitudes over the allowed mask ball, reversibly list each subset into the ports, use the simultaneous oracle, unlist, and apply all Hadamards. Compute the probability of guessing the complete string using the fraction of included masks. For two losses at $`q=\lfloor 3n/5\rfloor`$, explain why paired active calls preserve the phase and why a lost minus label at a distinct address can come from either a mask member or a padding pair.
 
 **Prerequisites.** [M05](#m05-parity-signs-and-fourier-masks), [M06](#m06-the-walsh-basis), [M12](#m12-the-complete-one-layer-problem), [M13](#m13-the-complete-mask-reduction), [M25](#m25-the-sub-square-root-ceiling), [M26](#m26-the-square-root-critical-window).
 
 **Conceptual connection.** A binomial central-limit estimate puts whole-string success strictly above one half at order-square-root overhead, uniformly in the input. Reporting its weight never reduces success. The leading half-input term and additive order are distinct.
 
-**Canonical sources.** [Parallel upper bound](../science/parallel-upper.md); [van Dam, oracle interrogation](https://arxiv.org/abs/quant-ph/9805006).
+**Canonical sources.** [Parallel upper bound](../science/parallel-upper.md); [van Dam, oracle interrogation](https://arxiv.org/abs/quant-ph/9805006) · [Padding for two losses](../science/two-port-loss.md).
 
 ### M28 Why count-specific readout can do better
 
@@ -353,32 +353,32 @@ The single anchor is John Watrous's *The Theory of Quantum Information* (2018). 
 
 **Prerequisites.** [M01](#m01-the-unknown-count), [M06](#m06-the-walsh-basis), [M08](#m08-collective-povms-and-discrimination), [M26](#m26-the-square-root-critical-window), [M27](#m27-the-parallel-upper-bound-algorithm).
 
-**Conceptual connection.** Whole-string success is an inherited lower benchmark, not an upper bound on the count task. The uniform-mask decoder alone gives no gain on the all-zero or all-one input. Mixing it with a near-extreme strategy strictly improves even worst-input success at every fixed positive square-root excess coefficient. Both tasks still have the same square-root threshold.
+**Conceptual connection.** Whole-string success is an inherited lower benchmark, not an upper bound on the count task. The uniform-mask decoder alone gives no gain on the all-zero or all-one input. Mixing it with a near-extreme strategy strictly improves even worst-input success at every fixed positive square-root excess coefficient. Both tasks still have the same square-root threshold. After two losses at the larger budget, the recovered bits also guide the joint measurement of the uncertain pair’s sum. Adjusting for their bias protects the guarantee on constant strings.
 
-**Canonical sources.** [Count-readout advantage](../science/count-readout-advantage.md); [Worst-input mixture](../science/count-readout-advantage.md#mixture-and-consequence); [Two-address example](WATROUS_BRIDGE.md#worked-example-one-query-to-two-bits).
+**Canonical sources.** [Count-readout advantage](../science/count-readout-advantage.md); [Worst-input mixture](../science/count-readout-advantage.md#mixture-and-consequence) · [Two-address example](WATROUS_BRIDGE.md#worked-example-one-query-to-two-bits) · [Joint readout after loss](../science/two-port-loss.md).
 
 ### M29 Finite optimization and proof checks
 
 **Central question.** What do finite certificates establish, and what remains analytical?
 
-**Understanding target.** Explain how absorbing the amplitude matrix into each measurement effect makes the finite optimization a linear semidefinite program jointly over the per-mask probabilities and spin-sector decoder matrices. Distinguish the exact average/worst optimum programs from the simpler upper certificate and either one's numerical evaluation.
+**Understanding target.** Explain how absorbing the amplitude matrix into each measurement effect makes the finite optimization a linear semidefinite program jointly over the per-mask probabilities and spin-sector decoder matrices. Distinguish these exact intact-layer programs from the simpler upper certificate and its numerical evaluation. For two losses, explain how a dual bound linear in the four mask membership probabilities can be averaged over hidden branches.
 
 **Prerequisites.** [M16](#m16-spin-block-discrimination), [M18](#m18-bounding-a-single-measurement-contribution), [M23](#m23-balancing-the-per-effect-and-prior-bounds), [M24](#m24-why-tiny-spin-sectors-cannot-dominate), [M26](#m26-the-square-root-critical-window), [M28](#m28-why-count-specific-readout-can-do-better).
 
-**Conceptual connection.** The inverse on each occupied amplitude support reconstructs a physical POVM, including when some mask probabilities vanish. Finite calculations reveal the behavior of the sector bounds. The uniform moment and multiplicity limits, not a finite table, establish the growing-input theorem.
+**Conceptual connection.** The inverse on each occupied amplitude support reconstructs a physical POVM, including when some mask probabilities vanish. Uniform moments and multiplicities control the intact limit. The loss proof bounds masks far from half weight separately and retains interference when it combines them with the central masks. Finite checks alone establish neither limit.
 
-**Canonical sources.** [Finite optimization](../science/finite-optimization.md); [Verification](../verification/README.md); [Watrous §1.2.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.1.pdf); [Watrous §3.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf).
+**Canonical sources.** [Finite optimization](../science/finite-optimization.md) · [Two-bit certificate and converse](../science/two-port-loss.md) · [Verification](../verification/README.md); [Watrous §1.2.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.1.pdf); [Watrous §3.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf).
 
 ### M30 The complete depth separation
 
-**Central question.** What precisely is learned about counting with and without sequential queries?
+**Central question.** How do query depth and the loss of two ports affect the guarantees for counting?
 
-**Understanding target.** Combine the exact-valued bounded-error model, all-measurement one-batch converse and matching-order construction. Distinguish strict count-specific coefficient improvements from the unresolved optimal coefficients. Compare the proven square-root excess with the published cube-root excess attainable sequentially and distinguish the error regimes for the published matching sequential converse.
+**Understanding target.** Combine the exact-valued bounded-error model, all-measurement one-batch converse and matching-order construction. Distinguish strict count-specific coefficient improvements from the unresolved optimal coefficients. Compare the proven square-root excess with the published cube-root excess attainable sequentially and distinguish the error regimes for the published matching sequential converse. Explain how the joint readout and its dual bound settle a different question at a fixed budget after loss.
 
 **Prerequisites.** [M12](#m12-the-complete-one-layer-problem), [M25](#m25-the-sub-square-root-ceiling), [M26](#m26-the-square-root-critical-window), [M27](#m27-the-parallel-upper-bound-algorithm), [M28](#m28-why-count-specific-readout-can-do-better), [M29](#m29-finite-optimization-and-proof-checks).
 
-**Conceptual connection.** The sharp order separation concerns additive charged query costs for the same concrete count task. It is not a separation for a particular symmetric Boolean function, a proof of quantum runtime advantage, or a complete characterization of intermediate rounds and critical-window constants.
+**Conceptual connection.** The depth separation compares additive query costs for the full integer count with intact layers. A separate theorem fixes $`q=\lfloor 3n/5\rfloor`$ and erases two ports immediately after the calls. The construction and converse give the same limiting count success $`0.77113746\ldots`$ for a fair string and uniform erased pair as for the worst string and pair. These results leave intermediate rounds, runtime and optimal critical-window constants open.
 
-**Canonical sources.** [Model and exact claims](../science/model.md); [Converse](../science/converse.md); [Parallel upper bound](../science/parallel-upper.md); [Deng et al.](https://arxiv.org/abs/2611.09809).
+**Canonical sources.** [Model and exact claims](../science/model.md); [Converse](../science/converse.md); [Parallel upper bound](../science/parallel-upper.md) · [Two-port loss](../science/two-port-loss.md) · [Deng et al.](https://arxiv.org/abs/2611.09809).
 
 
