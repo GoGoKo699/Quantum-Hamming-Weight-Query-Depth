@@ -26,6 +26,10 @@ P_{\mathrm{wc}}(n,q)=\sup_{\mathcal A}\min_x s_x .
 
 The average uses an independently fair bit at every address; it is not uniform over weight labels. All algorithms always return an integer label. In particular, postselection cannot replace the all-trial success probability. Always $`P_{\mathrm{wc}}\le P_{\mathrm{av}}`$. Both are nondecreasing in the allowed budget.
 
+## Erased outputs
+
+For the [loss law](loss-law.md) charge exactly $`q`$ ports, including any padding. Before preparation the algorithm knows $`m`$, the number of ports to be lost. Immediately after the parallel calls, trace out the entire address and response at each of the $`m`$ positions in a fixed set $`E`$. The decoder learns $`E`$ before touching the survivors. No protected ancilla is lost. A worst-case score minimizes over both $`x`$ and $`E`$. The average draws $`x`$ and $`E`$ independently and uniformly from all strings and all size-$`m`$ sets. The positions may be adversarially fixed, but there is no input-dependent measurement selecting which registers to erase. The [two-loss result](two-port-loss.md) gives sharp constants for one budget.
+
 ## Main consequence
 
 For every nonnegative integer sequence $`t_n=o(\sqrt n)`$, both optimal success probabilities at $`q=\lceil n/2\rceil+t_n`$ tend to one half. Consequently, at every fixed success target $`p\in(1/2,1)`$, each one-layer query complexity is

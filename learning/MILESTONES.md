@@ -2,7 +2,7 @@
 
 This map organizes the scientific story of Hamming-weight query depth into exactly **30 milestones**. It is defined by the project's evidence and proof structure and is common to every reader, including an LLM. It does not depend on a particular learner's prior knowledge.
 
-The allocation is **12 background/preliminaries milestones** and **18 narrative/innovation milestones**. The background must connect bit-oracle access, Fourier phase interference, quantum-state discrimination and spin symmetry into a complete operational problem. The narrative has more room because the mask and sector reductions, uniform transverse-spin asymptotics, measurement converse, quantitative window and count readout explain the query-depth separation. The final milestones reuse the masks and discrimination tools to ask what survives two erased ports at a fixed budget.
+The allocation is **12 background/preliminaries milestones** and **18 narrative/innovation milestones**. The background must connect bit-oracle access, Fourier phase interference, quantum-state discrimination and spin symmetry into a complete operational problem. The narrative has more room because the mask and sector reductions, uniform transverse-spin asymptotics, measurement converse, quantitative window and count readout explain the query-depth separation. The final milestones reuse the masks and discrimination tools to ask what survives any number of erased ports at a fixed call fraction.
 
 The single anchor is John Watrous's *The Theory of Quantum Information* (2018). The [Watrous bridge](WATROUS_BRIDGE.md) identifies its exact manuscript version and section map and supplies the query-specific connections. Canonical project pages remain authoritative for exact statements, proofs and resource restrictions.
 
@@ -337,13 +337,13 @@ The single anchor is John Watrous's *The Theory of Quantum Information* (2018). 
 
 **Central question.** How can one simultaneous batch reach the matching additive order?
 
-**Understanding target.** Prepare uniform amplitudes over the allowed mask ball, reversibly list each subset into the ports, use the simultaneous oracle, unlist, and apply all Hadamards. Compute the probability of guessing the complete string using the fraction of included masks. For two losses at $`q=\lfloor 3n/5\rfloor`$, explain why paired active calls preserve the phase and why a lost minus label at a distinct address can come from either a mask member or a padding pair.
+**Understanding target.** Prepare uniform amplitudes over the allowed mask ball, reversibly list each subset into the ports, use the simultaneous oracle, unlist, and apply all Hadamards. Compute the probability of guessing the complete string using the fraction of included masks. For two losses at $`q=\lfloor 3n/5\rfloor`$, explain why paired active calls preserve the phase and why a lost minus label at a distinct address can come from either a mask member or a padding pair. For a growing loss count, derive the probabilities of physical words when all virtual idles share a single plus letter. Explain why a single inverse ordering circuit works on every erased branch.
 
 **Prerequisites.** [M05](#m05-parity-signs-and-fourier-masks), [M06](#m06-the-walsh-basis), [M12](#m12-the-complete-one-layer-problem), [M13](#m13-the-complete-mask-reduction), [M25](#m25-the-sub-square-root-ceiling), [M26](#m26-the-square-root-critical-window).
 
 **Conceptual connection.** A binomial central-limit estimate puts whole-string success strictly above one half at order-square-root overhead, uniformly in the input. Reporting its weight never reduces success. The leading half-input term and additive order are distinct.
 
-**Canonical sources.** [Parallel upper bound](../science/parallel-upper.md); [van Dam, oracle interrogation](https://arxiv.org/abs/quant-ph/9805006) · [Padding for two losses](../science/two-port-loss.md).
+**Canonical sources.** [Parallel upper bound](../science/parallel-upper.md); [van Dam, oracle interrogation](https://arxiv.org/abs/quant-ph/9805006) · [Padding for two losses](../science/two-port-loss.md) · [Virtual idles](../science/loss-law.md#a-probe-with-no-protected-memory).
 
 ### M28 Why count-specific readout can do better
 
@@ -353,9 +353,9 @@ The single anchor is John Watrous's *The Theory of Quantum Information* (2018). 
 
 **Prerequisites.** [M01](#m01-the-unknown-count), [M06](#m06-the-walsh-basis), [M08](#m08-collective-povms-and-discrimination), [M26](#m26-the-square-root-critical-window), [M27](#m27-the-parallel-upper-bound-algorithm).
 
-**Conceptual connection.** Whole-string success is an inherited lower benchmark, not an upper bound on the count task. The uniform-mask decoder alone gives no gain on the all-zero or all-one input. Mixing it with a near-extreme strategy strictly improves even worst-input success at every fixed positive square-root excess coefficient. Both tasks still have the same square-root threshold. After two losses at the larger budget, the recovered bits also guide the joint measurement of the uncertain pair’s sum. Adjusting for their bias protects the guarantee on constant strings.
+**Conceptual connection.** Whole-string success is an inherited lower benchmark, not an upper bound on the count task. The uniform-mask decoder alone gives no gain on the all-zero or all-one input. Mixing it with a near-extreme strategy strictly improves even worst-input success at every fixed positive square-root excess coefficient. Both tasks still have the same square-root threshold. After two losses at the larger budget, the recovered bits also guide the joint measurement of the uncertain pair’s sum. Adjusting for their bias protects the guarantee on constant strings. In the general loss construction, rescale the measured displacement from half the input size and relate its variance to the number of erasures.
 
-**Canonical sources.** [Count-readout advantage](../science/count-readout-advantage.md); [Worst-input mixture](../science/count-readout-advantage.md#mixture-and-consequence) · [Two-address example](WATROUS_BRIDGE.md#worked-example-one-query-to-two-bits) · [Joint readout after loss](../science/two-port-loss.md).
+**Canonical sources.** [Count-readout advantage](../science/count-readout-advantage.md); [Worst-input mixture](../science/count-readout-advantage.md#mixture-and-consequence) · [Two-address example](WATROUS_BRIDGE.md#worked-example-one-query-to-two-bits) · [Joint readout after loss](../science/two-port-loss.md) · [Bias correction](WATROUS_BRIDGE.md#counting-without-the-lost-addresses).
 
 ### M29 Finite optimization and proof checks
 
@@ -365,20 +365,20 @@ The single anchor is John Watrous's *The Theory of Quantum Information* (2018). 
 
 **Prerequisites.** [M16](#m16-spin-block-discrimination), [M18](#m18-bounding-a-single-measurement-contribution), [M23](#m23-balancing-the-per-effect-and-prior-bounds), [M24](#m24-why-tiny-spin-sectors-cannot-dominate), [M26](#m26-the-square-root-critical-window), [M28](#m28-why-count-specific-readout-can-do-better).
 
-**Conceptual connection.** The inverse on each occupied amplitude support reconstructs a physical POVM, including when some mask probabilities vanish. Uniform moments and multiplicities control the intact limit. The loss proof bounds masks far from half weight separately and retains interference when it combines them with the central masks. Finite checks alone establish neither limit.
+**Conceptual connection.** The inverse on each occupied amplitude support reconstructs a physical POVM, including when some mask probabilities vanish. Uniform moments and multiplicities control the intact limit. The loss proof bounds masks far from half weight separately and retains interference when it combines them with the central masks. For many losses, mark one port per address of odd minus multiplicity and explain why the erased minus addresses force the surviving count ensemble away from the middle mask weights. Reconstruct the few-survivor Fourier coefficient and distinguish a transpose from an adjoint. Finite checks test these identities but cannot prove the limits.
 
-**Canonical sources.** [Finite optimization](../science/finite-optimization.md) · [Two-bit certificate and converse](../science/two-port-loss.md) · [Verification](../verification/README.md); [Watrous §1.2.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.1.pdf); [Watrous §3.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf).
+**Canonical sources.** [Finite optimization](../science/finite-optimization.md) · [Two-bit certificate and converse](../science/two-port-loss.md) · [Verification](../verification/README.md); [Watrous §1.2.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.1.pdf); [Watrous §3.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) · [Few survivors](../science/loss-law.md#a-converse-for-few-survivors).
 
 ### M30 The complete depth separation
 
-**Central question.** How do query depth and the loss of two ports affect the guarantees for counting?
+**Central question.** How do depth and the number of lost ports affect the counting advantage?
 
-**Understanding target.** Combine the exact-valued bounded-error model, all-measurement one-batch converse and matching-order construction. Distinguish strict count-specific coefficient improvements from the unresolved optimal coefficients. Compare the proven square-root excess with the published cube-root excess attainable sequentially and distinguish the error regimes for the published matching sequential converse. Explain how the joint readout and its dual bound settle a different question at a fixed budget after loss.
+**Understanding target.** Combine the exact-valued bounded-error model, all-measurement one-batch converse and matching-order construction. Distinguish strict count-specific coefficient improvements from the unresolved optimal coefficients. Compare the proven square-root excess with the sequential cube-root excess of Deng et al. and distinguish the error regimes for their matching sequential converse. Explain how the joint readout and its dual bound settle a different question at a fixed budget after two losses. Compare the count and string guarantees when the number of erasures grows. Derive the ratio to classical count success for worst-case and fair inputs and explain what changes when only one port survives.
 
 **Prerequisites.** [M12](#m12-the-complete-one-layer-problem), [M25](#m25-the-sub-square-root-ceiling), [M26](#m26-the-square-root-critical-window), [M27](#m27-the-parallel-upper-bound-algorithm), [M28](#m28-why-count-specific-readout-can-do-better), [M29](#m29-finite-optimization-and-proof-checks).
 
-**Conceptual connection.** The depth separation compares additive query costs for the full integer count with intact layers. A separate theorem fixes $`q=\lfloor 3n/5\rfloor`$ and erases two ports immediately after the calls. The construction and converse give the same limiting count success $`0.77113746\ldots`$ for a fair string and uniform erased pair as for the worst string and pair. These results leave intermediate rounds, runtime and optimal critical-window constants open.
+**Conceptual connection.** The depth separation compares additive query costs for the full integer count with intact layers. A separate theorem fixes $`q=\lfloor 3n/5\rfloor`$ and erases two ports immediately after the calls. The construction and converse give the same limiting count success $`0.77113746\ldots`$ for a fair string and uniform erased pair as for the worst string and pair. With many losses, counting can retain a growing advantage over classical sampling even when both strategies are unlikely to succeed. These results leave intermediate rounds, runtime and optimal critical-window constants open.
 
-**Canonical sources.** [Model and exact claims](../science/model.md); [Converse](../science/converse.md); [Parallel upper bound](../science/parallel-upper.md) · [Two-port loss](../science/two-port-loss.md) · [Deng et al.](https://arxiv.org/abs/2611.09809).
+**Canonical sources.** [Model and exact claims](../science/model.md); [Converse](../science/converse.md); [Parallel upper bound](../science/parallel-upper.md) · [Two-port loss](../science/two-port-loss.md) · [Deng et al.](https://arxiv.org/abs/2611.09809) · [Classical comparison](../science/loss-law.md#comparison-at-the-same-call-budget).
 
 

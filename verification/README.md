@@ -31,3 +31,17 @@ The last calculation minimizes the probability contributed by two distinct activ
 | 100,000 | 0.771087 |
 
 These computations test formulas and finite instances. The limiting value and the uniform error bounds follow from the proof.
+
+## Many lost query ports
+
+Run the [loss law](../science/loss-law.md) checks from the repository root using Python 3.10 or newer and NumPy.
+
+```bash
+python verification/check_loss_law.py
+```
+
+The script enumerates 480 physical words for five input bits, four calls and one loss, then 3,720 for six input bits, five calls and two losses. For every erased position set and every input, it compares the projection onto uniform word orderings and the Walsh probabilities with the conditional mask calculation. These small cases test the branch identities even outside the asymptotic range used for the lower bound. A separate test enumerates the ideal estimator, including a ten-bit case with nine calls and two losses. It checks the mean and variance at every input weight.
+
+The marked-port test enumerates all five-letter words on three active addresses and one idle symbol. It checks the hypergeometric law and the inclusion of marked addresses even under repeated losses at one address. Finally the Fourier coefficient check uses a direct fixed-weight sign average as its reference. It tests eight and 48 bits, including a half-weight input. The complex calculation uses a transpose, preserving the phases.
+
+With double precision the largest discrepancies were below 3 × 10⁻¹⁶ for word amplitudes and probabilities and 2 × 10⁻¹⁵ for the Fourier coefficients. The test uses absolute tolerance 10⁻¹¹ and ends with `PASS`. It does not optimize finite strategies or establish a uniform scaling law.

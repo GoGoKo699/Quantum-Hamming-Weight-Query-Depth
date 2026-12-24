@@ -11,6 +11,20 @@ Both models use the ordinary bit oracle on an unknown $`n`$-bit string and retur
 
 The separation is in the excess above half the input length.
 
+## How many losses can counting tolerate?
+
+Fix $`q=\lfloor\alpha n\rfloor`$ with $`1/2\lt\alpha\lt1`$. The number $`m`$ of lost ports is known before preparation. Their positions are disclosed after the calls. Write $`t=q-m`$ for the number of survivors.
+
+| Task | Optimal success |
+| --- | --- |
+| Exact count, worst input and loss positions | $`\Theta\!\left(\sqrt{(t+1)/(n(m+1))}\right)`$ |
+| Exact count, fair bits and uniform loss positions | $`\Theta((m+1)^{-1/2})`$ |
+| Whole string, either criterion, $`m\ge1`$ | $`\exp(-\Theta(m))`$ |
+
+The [loss law](science/loss-law.md) holds uniformly over all loss counts. It gives a quantum gain of order $`\sqrt{n/(m+1)}`$ over classical count success at the same budget. With $`\lfloor\sqrt n\rfloor`$ losses, count success falls as $`n^{-1/4}`$ while string success falls exponentially in $`\sqrt n`$.
+
+The orders require **no protected memory during the calls**. A coherent probe combines many idle labels into one physical response. Its decoder unpacks the survivors without identifying the lost addresses, then corrects for bias in the measured count.
+
 **What survives two lost queries?** At $`\lfloor3n/5\rfloor`$ simultaneous calls the intact layer recovers the whole string with probability tending to one. If any two complete ports disappear before decoding and only their positions are disclosed, the best worst-case success tends to **0.771137464 for the weight** and **0.761566885 for the string**. The [two-loss proof](science/two-port-loss.md) uses the [protected checksums from Quantum Parallel Marked Set](https://github.com/GoGoKo699/Quantum-Parallel-Marked-Set/blob/4c802233ef82b979041dd122117d089b85c24605/science/two-flagged-erasures.md) to recover the missing address and response labels. The [finite optimization](https://github.com/GoGoKo699/Quantum-Parallel-Marked-Set/blob/062cdb31efd4659033553fbef98f85b9d559e3f9/science/weight-after-loss.md) shows that two field elements suffice at every budget with at least two ports.
 
 ## Main result for an intact layer
@@ -50,6 +64,7 @@ At every fixed positive square-root excess coefficient, a [count-specific mixed 
 - [One-layer construction](science/parallel-upper.md): explicit achievability and charged circuit.
 - [Count-specific readout](science/count-readout-advantage.md): advantages over whole-string interrogation.
 - [Finite optimization](science/finite-optimization.md): exact spin-block semidefinite formulations.
+- [Many lost query ports](science/loss-law.md) gives the uniform bounds, a probe with no protected memory and a matched classical comparison.
 - [Two lost query ports](science/two-port-loss.md) proves the sharp limits for count and whole-string recovery, including a measurement that uses the observed input bias.
 - [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib).
 

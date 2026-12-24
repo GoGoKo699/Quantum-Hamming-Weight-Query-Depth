@@ -2,6 +2,8 @@
 
 How much information survives if two complete oracle outputs disappear before the decoder can touch them? At a budget of three calls per five input bits, the optimal probability of recovering the count tends to **0.7711374639900615…**. Recovering the entire string has a strictly smaller limit, **0.7615668851…**.
 
+For a growing number of losses, the [general loss law](loss-law.md) gives matching orders for both tasks. Its construction uses no protected memory during the calls. The proof below determines sharper constants for two losses using protected checksums.
+
 ## Model and result
 
 Use the [one-layer bit-oracle model](model.md) with $`n\ge4`$ and $`q=\lfloor 3n/5\rfloor`$. The algorithm prepares an arbitrary joint probe and protected ancillas. Every port simultaneously receives one call to
