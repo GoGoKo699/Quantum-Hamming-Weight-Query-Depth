@@ -12,6 +12,7 @@
 - [Critical window](science/critical-window.md): fixed-success excess and explicit lower coefficients.
 - [Finite optimization](science/finite-optimization.md): exact compact SDP for average and worst-input success.
 - [One-layer upper](science/parallel-upper.md): charged port listing, coherent mask-ball preparation, readout and resources.
+- [Many lost query ports](science/loss-law.md) gives the fair and worst-case count laws and exponential string decay at fixed call fraction strictly between one half and one. The known loss count can vary from zero to all ports. See the [probe](science/loss-law.md#a-probe-with-no-protected-memory), [few-survivor converse](science/loss-law.md#a-converse-for-few-survivors) and [classical comparison](science/loss-law.md#comparison-at-the-same-call-budget).
 - [Two lost query ports](science/two-port-loss.md) proves the sharp asymptotic 0.771137464 count and 0.761566885 string probabilities at floor(3n/5) ordinary bit calls, including arbitrary probes and two protected checksums.
 - [Count-specific readout](science/count-readout-advantage.md): strict count advantage over optimal whole-string recovery.
 
