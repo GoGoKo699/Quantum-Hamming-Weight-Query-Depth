@@ -45,3 +45,15 @@ The script enumerates 480 physical words for five input bits, four calls and one
 The marked-port test enumerates all five-letter words on three active addresses and one idle symbol. It checks the hypergeometric law and the inclusion of marked addresses even under repeated losses at one address. Finally the Fourier coefficient check uses a direct fixed-weight sign average as its reference. It tests eight and 48 bits, including a half-weight input. The complex calculation uses a transpose, preserving the phases.
 
 With double precision the largest discrepancies were below 3 × 10⁻¹⁶ for word amplitudes and probabilities and 2 × 10⁻¹⁵ for the Fourier coefficients. The test uses absolute tolerance 10⁻¹¹ and ends with `PASS`. It does not optimize finite strategies or establish a uniform scaling law.
+
+## Port order
+
+Run [the port-order verifier](check_port_order.py) with Python and NumPy.
+
+```bash
+python verification/check_port_order.py
+```
+
+It constructs the field with 729 elements and verifies all 15 four-group interpolation choices. For one 180-letter test word with repeated letters and a plus, it recovers the two symbols at every one of 16,110 pairs of erased positions. For every pair of groups the histogram over all 729² low-coefficient choices is exactly uniform. A separate small-field check compares compatible rotation sets and the reduced amplitudes after clearing the rotations.
+
+The [finite witness](../science/port-order.md#the-300-bit-receiver) uses integer square roots and outward rational bounds for the three amplitudes. Its minimum credited probability lies between 0.75105295937 and 0.75105295939. These finite checks do not simulate the 1,800-qubit state. Equality for arbitrary inputs follows from the branch-isometry argument.

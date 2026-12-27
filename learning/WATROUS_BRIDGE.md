@@ -129,6 +129,16 @@ Watrous §3.1.2 now gives two different discrimination problems. Guessing both b
 
 The [two-port loss proof](../science/two-port-loss.md) shows why this adjustment reaches the fair optimum even in the worst case asymptotically. It also derives a bound linear in the four mask probabilities, so the same discrimination certificate applies across branches of arbitrary probes.
 
+## Why randomize the order?
+
+Apply the partial trace from Watrous Chapter 2 to a superposition of query words. Two words retain their cross term precisely when they have the same ordered string in the erased slots. Recovering that string from the survivors is useful. Revealing additional features of the word can destroy interference.
+
+Consider two triples with canonical representatives AAB and ACD. In the first triple, erasing the first letter gives A on two of the three rotations. For ACD, A appears first with probability one third. The code must preserve both probabilities conditional on the respective representative. It need not make different representatives equally likely given A.
+
+Here is a miniature calculation of the hiding step. Over the three-element field, take a random trit $`r`$ in uniform superposition and use $`P(X)=r+hX`$ with one check $`h`$. Each evaluation is uniform for every check. Any two evaluations at distinct points recover the check. If the constant term were fixed to zero, the evaluation at one would expose the check. A lost first letter of a triple with three different letters could then reveal it. For two losses the [construction](../science/port-order.md#writing-inside-a-permutation) uses two uniform coefficients and a larger field.
+
+**Exercise.** Erase the first letter of AAB and condition on A in the environment. What state should the inverse preparation clear? The compatible shifts are AAB and ABA, so it must clear their normalized equal superposition after reinserting A. Measuring which shift occurred would leave an extra record. The same logic explains why two losses in a single triple require recovering its orientation from the other groups.
+
 ## Counting without the lost addresses
 
 Take five input bits, four calls and one lost position. Imagine drawing four labels in order from five real addresses and two idle labels without replacement. The two idle labels both mean the same physical plus state at address one. Use the square roots of the resulting word probabilities as amplitudes. The two ways to supply a single idle contribute to the probability of that physical word. No label recording which idle was used survives into the query.
@@ -148,5 +158,3 @@ The comparison is with the sequential exact-valued, bounded-error counting resul
 For finite intact layers, [the joint semidefinite programs](../science/finite-optimization.md) apply the positive-operator framework of Watrous Sections 1.2.3 and 3.1.2: absorbing the diagonal amplitude matrix into each effect makes the objective and the completeness equations linear in positive variables. The reconstruction on the support of the amplitude matrix supplies the physical decoder; it proves exactness instead of merely offering a relaxed bound. The separate upper certificate can be evaluated without joint measurement optimization.
 
 The [converse](../science/converse.md) and the [critical-window bounds](../science/critical-window.md) contain the research-level reasoning, including uniform spin moments and treatment of lattice/parity effects. The [parallel upper bound](../science/parallel-upper.md) describes the matching-order strategy. See the final milestones for the full resource comparison and the difference between a mathematical proof and finite numerical diagnostics.
-
-
