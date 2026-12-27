@@ -27,6 +27,12 @@ The orders require **no protected memory during the calls**. A coherent probe co
 
 **What survives two lost queries?** At $`\lfloor3n/5\rfloor`$ simultaneous calls the intact layer recovers the whole string with probability tending to one. If any two complete ports disappear before decoding and only their positions are disclosed, the best worst-case success tends to **0.771137464 for the weight** and **0.761566885 for the string**. The [two-loss proof](science/two-port-loss.md) uses the [protected checksums from Quantum Parallel Marked Set](https://github.com/GoGoKo699/Quantum-Parallel-Marked-Set/blob/4c802233ef82b979041dd122117d089b85c24605/science/two-flagged-erasures.md) to recover the missing address and response labels. The [finite optimization](https://github.com/GoGoKo699/Quantum-Parallel-Marked-Set/blob/062cdb31efd4659033553fbef98f85b9d559e3f9/science/weight-after-loss.md) shows that two field elements suffice at every budget with at least two ports.
 
+### Can all the memory face the oracle?
+
+**Yes for these two-loss limits.** The [port-order code](science/port-order.md) stores two checksums in the cyclic order of triples. It recovers the erased letters while preserving the amplitudes of all compatible masks. No protected register crosses the layer.
+
+For 300 bits, [180 calls](science/port-order.md#the-300-bit-receiver) give more than **75.105%** success on every input after any two flagged losses. At the 75% target, classical point access in one round requires 465 calls. The quantum circuit still needs coherent preparation, routing and decoding. The advantage concerns oracle use.
+
 ## Main result for an intact layer
 
 Write $`P_{\mathrm{av}}(n,q)`$ and $`P_{\mathrm{wc}}(n,q)`$ for optimal fair-string average and worst-input all-trial success. If $`q=\lceil n/2\rceil+t_n`$ where $`t_n\ge0`$ and $`t_n=o(\sqrt n)`$, then
